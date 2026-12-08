@@ -8,6 +8,7 @@ returns the codes grouped by action with duplicates and excluded codes removed.
 """
 
 import csv
+import io
 import os
 
 from .docx_reader import read_tables
@@ -68,11 +69,29 @@ def format_report(groups):
     return "\n\n".join(blocks)
 
 
+def _write_csv(groups, handle):
+    """Write the results to an open text handle as two columns: action, code."""
+    writer = csv.writer(handle)
+    writer.writerow(["action", "code"])
+    for action in ACTIONS:
+        for code in groups.get(action, []):
+            writer.writerow([action, code])
+
+
+def to_csv_text(groups):
+    """Return the results as CSV text, without touching the disk.
+
+    The web demo uses this so a recruiter's download is built in memory.
+
+    >>> to_csv_text({"ADD": ["4821-QX"], "REMOVE": [], "UPDATE": []}).splitlines()
+    ['action,code', 'ADD,4821-QX']
+    """
+    buffer = io.StringIO(newline="")
+    _write_csv(groups, buffer)
+    return buffer.getvalue()
+
+
 def save_csv(groups, path):
     """Save the results as a two-column CSV file: action, code."""
     with open(path, "w", newline="", encoding="utf-8") as handle:
-        writer = csv.writer(handle)
-        writer.writerow(["action", "code"])
-        for action in ACTIONS:
-            for code in groups.get(action, []):
-                writer.writerow([action, code])
+        _write_csv(groups, handle)

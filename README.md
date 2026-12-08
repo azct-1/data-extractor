@@ -10,11 +10,17 @@ People fill these forms in by hand. Each one is a set of tables where checkboxes
 
 > This is a public, generalized rebuild of an internal tool I designed and built at work. About 100 teammates used it, and leadership approved it for team rollout. The code was rewritten and simplified for this public version, and all business rules, names, codes and sample files here are invented.
 
+## Try the live demo
+
+**How to use it:** Pick a sample form from the menu (or upload your own .docx or .pdf) and click **Extract**. The codes appear sorted into ADD, REMOVE and UPDATE, and you can download them as a CSV.
+
+The demo runs the same `extract()` function as the command line. Uploads are capped at 5 MB, read once, then deleted. The sample forms are invented. The demo's code is in [`demo/streamlit_app.py`](demo/streamlit_app.py).
+
 ## Highlights
 
 - **Real users, real problem.** It replaced a manual, error-prone retyping step for a team of about 100.
 - **Debugging from file internals.** I traced missing results down to how Word stores checkboxes in its XML (see [Debugging log](#debugging-log)).
-- **Tested.** 21 automated tests, run on every push by GitHub Actions, covering each checkbox style, edge case and safety check.
+- **Tested.** 29 automated tests, run on every push by GitHub Actions, covering each checkbox style, edge case, safety check and the web demo.
 - **Secure by default.** Safe XML parsing, size limits, pinned dependencies and clean security scans.
 - **Built to be read.** Every module and function is documented for the next developer.
 
@@ -125,6 +131,13 @@ python -m data_extractor samples/checkbox_form.docx --csv results.csv
 python -m data_extractor --gui                               # desktop window
 
 python -m pytest                                             # run the tests
+```
+
+To run the web demo on your own computer (needs Python 3.11+):
+
+```bash
+python -m pip install -r demo/requirements.txt
+streamlit run demo/streamlit_app.py
 ```
 
 ## Configuring the rules

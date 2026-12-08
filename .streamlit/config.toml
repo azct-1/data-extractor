@@ -1,0 +1,12 @@
+# Settings for the web demo (demo/streamlit_app.py).
+
+[server]
+# Largest upload the demo accepts, in megabytes. Forms are small.
+maxUploadSize = 5
+
+[browser]
+# Don't send anonymous usage statistics to Streamlit.
+gatherUsageStats = false
+
+[theme]
+base = "light"
