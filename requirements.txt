@@ -1,0 +1,7 @@
+# Data Extractor - install with: python -m pip install -r requirements.txt
+# Versions are pinned (==) to the exact versions the tests passed with, so an
+# install can never silently pull in a newer, untested or tampered release.
+defusedxml==0.7.1    # safe XML parsing for Word files (blocks XML attacks)
+pdfplumber==0.11.10  # reads PDF forms
+reportlab==5.0.1     # only used by samples/make_samples.py to build the sample PDF
+pytest==9.1.1        # runs the tests
