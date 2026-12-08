@@ -104,7 +104,8 @@ form.pdf  ──► pdf_reader.py ───┘
 
 **How a code gets picked:** a code with its own checkbox counts only if that box is ☒. The table's action comes from a checked **Add / Delete / Change** box and carries down to the rows below it. A row where all three action boxes are empty resets it to "nothing selected."
 
-**Design choices**
+## Design choices
+
 - **One shape for the data.** Both readers turn their file into plain text, and all the rules work on that text. Adding a new file type means writing one reader, not new rules.
 - **Rules live in one file.** The business rules are constants at the top of `rules.py`, so they can change without touching the logic.
 - **Standard library first.** Word files are read with `zipfile` and XML parsing only, with no Word install and no heavy dependency.
